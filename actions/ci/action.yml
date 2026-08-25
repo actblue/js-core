@@ -31,6 +31,10 @@ runs:
       shell: bash
       run: yarn workspace ${{ inputs.workspace_name }} lint
 
+    - name: Format Check
+      shell: bash
+      run: yarn workspace ${{ inputs.workspace_name }} format:check
+
     - name: Test
       shell: bash
       # Run just the tests for the targeted package.
