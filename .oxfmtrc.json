@@ -1,0 +1,9 @@
+{
+  "singleQuote": true,
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "**/fromExternal/**",
+    "**/CHANGELOG.md",
+    "packages/shared/common/__tests__/internal/json/testdata/output/**"
+  ]
+}

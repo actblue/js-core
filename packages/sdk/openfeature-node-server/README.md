@@ -68,6 +68,7 @@ LaunchDarkly server-side SDKs provide and this one does not yet.
 LaunchDarkly evaluates contexts, and it can either evaluate a single-context or a multi-context. When using OpenFeature, both single and multi-contexts must be encoded into a single `EvaluationContext`. This is accomplished by looking for an attribute named `kind` in the `EvaluationContext`.
 
 There are 4 different scenarios related to the `kind`:
+
 1. There is no `kind` attribute. The provider will treat the context as a single context of kind `"user"`.
 2. There is a `kind` attribute with the value `"multi"`. The provider will treat the context as a multi-context.
 3. There is a `kind` attribute with a string value other than `"multi"`. The provider will treat it as a single context of the specified kind.
@@ -78,6 +79,7 @@ The `kind` attribute should be a string containing only ASCII letters, numbers, 
 The OpenFeature specification allows for an optional targeting key, but LaunchDarkly requires a key for evaluation. A targeting key must be specified for each context being evaluated. It may be specified using either `targetingKey`, as defined in the OpenFeature specification, or `key`, which is the typical LaunchDarkly identifier. If both are specified, `targetingKey` takes precedence.
 
 There are several attributes with special handling within a single or multi-context:
+
 - `privateAttributes` - Must be an array of strings. Equivalent to `_meta.privateAttributes` in the SDK.
 - `anonymous` - Must be a boolean. Equivalent to `anonymous` in the SDK.
 - `name` - Must be a string. Equivalent to `name` in the SDK.

@@ -15,7 +15,7 @@ export default function fastDeepEqual(a: any, b: any) {
     if (Array.isArray(a)) {
       length = a.length;
       if (length != b.length) return false;
-      for (i = length; i-- !== 0; ) if (!fastDeepEqual(a[i], b[i])) return false;
+      for (i = length; i-- !== 0;) if (!fastDeepEqual(a[i], b[i])) return false;
       return true;
     }
 
@@ -38,7 +38,7 @@ export default function fastDeepEqual(a: any, b: any) {
       length = a.length;
       // @ts-ignore
       if (length != b.length) return false;
-      for (i = length; i-- !== 0; ) {
+      for (i = length; i-- !== 0;) {
         // @ts-ignore
         if (a[i] !== b[i]) return false;
       }
@@ -54,10 +54,10 @@ export default function fastDeepEqual(a: any, b: any) {
     length = keys.length;
     if (length !== Object.keys(b).length) return false;
 
-    for (i = length; i-- !== 0; )
+    for (i = length; i-- !== 0;)
       if (!Object.prototype.hasOwnProperty.call(b, keys[i])) return false;
 
-    for (i = length; i-- !== 0; ) {
+    for (i = length; i-- !== 0;) {
       var key = keys[i];
       // {{? it.react }}
       // if (key === '_owner' && a.$$typeof) {
