@@ -1,14 +1,12 @@
 name: sdk/server-node
 
+# Disabled on the ActBlue fork: build-test-server-node and
+# run-custom-socks-proxy-example call launchdarkly/gh-actions contract-tests
+# (mutable @contract-tests-v1 tag, downloads LD's sdk-test-harness) and
+# release-secrets (assumes an AWS role into LaunchDarkly's own AWS account).
+# Trigger manually if ever needed.
 on:
-  push:
-    branches: [main, 'feat/**']
-    paths-ignore:
-      - '**.md' #Do not need to run CI for markdown changes.
-  pull_request:
-    branches: [main, 'feat/**']
-    paths-ignore:
-      - '**.md'
+  workflow_dispatch:
 
 jobs:
   build-test-server-node:

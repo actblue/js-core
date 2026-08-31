@@ -1,14 +1,11 @@
 name: sdk/shopify-oxygen
 
+# Disabled on the ActBlue fork: build-test-shopify-oxygen calls
+# launchdarkly/gh-actions contract-tests, pinned to the mutable
+# @contract-tests-v1 tag, which downloads LD's sdk-test-harness. Trigger
+# manually if ever needed.
 on:
-  push:
-    branches: [main, 'feat/**']
-    paths-ignore:
-      - '**.md'
-  pull_request:
-    branches: [main, 'feat/**']
-    paths-ignore:
-      - '**.md'
+  workflow_dispatch:
 
 jobs:
   build-test-shopify-oxygen:

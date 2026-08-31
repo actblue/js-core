@@ -1,8 +1,10 @@
 name: sdk/openfeature-node-server nightly
 
+# Disabled on the ActBlue fork: run-example calls launchdarkly/gh-actions
+# release-secrets to assume an AWS role into LaunchDarkly's own AWS account.
+# Would otherwise fire daily. Trigger manually if ever needed.
 on:
-  schedule:
-    - cron: '0 1 * * *'
+  workflow_dispatch:
 
 jobs:
   run-getting-started-example:

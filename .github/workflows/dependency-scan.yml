@@ -1,10 +1,10 @@
 name: Dependency Scan
 
+# Disabled on the ActBlue fork: both jobs call launchdarkly/gh-actions
+# actions pinned to the mutable @main ref, so unreviewed upstream code would
+# run on every PR with no secret gate. Trigger manually if ever needed.
 on:
-  pull_request:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
 
 jobs:
   generate-nodejs-sbom:

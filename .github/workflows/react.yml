@@ -1,14 +1,11 @@
 name: sdk/react
 
+# Disabled on the ActBlue fork: build-test-react and run-example jobs call
+# launchdarkly/gh-actions contract-tests (mutable @contract-tests-v1 tag,
+# downloads LD's sdk-test-harness) and release-secrets (assumes an AWS role
+# into LaunchDarkly's own AWS account). Trigger manually if ever needed.
 on:
-  push:
-    branches: [main, 'feat/**']
-    paths-ignore:
-      - '**.md' #Do not need to run CI for markdown changes.
-  pull_request:
-    branches: [main, 'feat/**']
-    paths-ignore:
-      - '**.md'
+  workflow_dispatch:
 
 jobs:
   build-test-react:

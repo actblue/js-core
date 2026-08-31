@@ -1,14 +1,10 @@
 name: sdk/openfeature-node-server
 
+# Disabled on the ActBlue fork: run-getting-started-example calls
+# launchdarkly/gh-actions release-secrets to assume an AWS role into
+# LaunchDarkly's own AWS account. Trigger manually if ever needed.
 on:
-  push:
-    branches: [main, 'feat/**']
-    paths-ignore:
-      - '**.md' #Do not need to run CI for markdown changes.
-  pull_request:
-    branches: [main, 'feat/**']
-    paths-ignore:
-      - '**.md'
+  workflow_dispatch:
 
 jobs:
   build-test-openfeature-node-server:

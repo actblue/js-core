@@ -1,17 +1,10 @@
 name: sdk/react-native/contract-tests
 
+# Disabled on the ActBlue fork: run-ci-contract-tests.sh curls a script from
+# a mutable branch ref (sdk-test-harness v2) and pipes it to sh. Trigger
+# manually if ever needed.
 on:
-  push:
-    branches: [main, 'feat/**']
-    paths-ignore:
-      - '**.md'
-  pull_request:
-    branches: [main, 'feat/**']
-    paths:
-      - 'packages/shared/common/**'
-      - 'packages/shared/sdk-client/**'
-      - 'packages/sdk/react-native/**'
-      - '.github/workflows/react-native-contract-tests.yml'
+  workflow_dispatch:
 
 jobs:
   contract-tests-android:
