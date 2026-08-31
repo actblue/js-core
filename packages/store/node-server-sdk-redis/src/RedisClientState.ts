@@ -1,10 +1,26 @@
-import { Redis } from 'ioredis';
+import { Cluster, Redis } from 'ioredis';
 
 import { LDLogger } from '@launchdarkly/node-server-sdk';
 
 import LDRedisOptions from './LDRedisOptions';
 
 const DEFAULT_PREFIX = 'launchdarkly';
+
+/**
+ * An additional string of "{ld}." that is added before the configured prefix (or
+ * DEFAULT_PREFIX) when `forceClusterMode` is set, if the prefix doesn't already include curly
+ * braces.
+ *
+ * For instance, if you set the prefix to "app1" without cluster mode, all keys will start with
+ * "app1:", but with cluster mode they will start with "{ld}.app1:". If you set the prefix to
+ * "{xyz}app1", the keys will start with "{xyz}app1:" regardless of cluster mode.
+ *
+ * In a Redis Cluster, keys that begin with the same string in curly braces are grouped into one
+ * hash slot, which allows operations across those keys to be atomic -- something this
+ * integration relies on. Outside of cluster mode, curly braces have no special meaning and are
+ * treated like any other key characters.
+ */
+export const DEFAULT_CLUSTER_PREFIX = '{ld}.';
 
 /**
  * Class for managing the state of a redis connection.
@@ -20,7 +36,7 @@ export default class RedisClientState {
 
   private _initialConnection: boolean = true;
 
-  private readonly _client: Redis;
+  private readonly _client: Redis | Cluster;
 
   private readonly _owned: boolean;
 
@@ -40,6 +56,16 @@ export default class RedisClientState {
     if (options?.client) {
       this._client = options.client;
       this._owned = false;
+    } else if (options?.forceClusterMode) {
+      const { host = '127.0.0.1', port = 6379, ...redisOptions } = options?.redisOpts ?? {};
+      this._client = new Cluster([{ host, port }], {
+        redisOptions,
+        // Keep the seed hostname unresolved so TLS handshakes use it for SNI/certificate
+        // validation -- needed for managed cluster endpoints (e.g. AWS MemoryDB) that present
+        // per-node certificates rather than one for the seed address.
+        dnsLookup: (address, callback) => callback(null, address),
+      });
+      this._owned = true;
     } else if (options?.redisOpts) {
       this._client = new Redis(options.redisOpts);
       this._owned = true;
@@ -48,7 +74,11 @@ export default class RedisClientState {
       this._owned = true;
     }
 
-    this._basePrefix = options?.prefix || DEFAULT_PREFIX;
+    let basePrefix = options?.prefix || DEFAULT_PREFIX;
+    if (options?.forceClusterMode && !basePrefix.includes('{')) {
+      basePrefix = DEFAULT_CLUSTER_PREFIX + basePrefix;
+    }
+    this._basePrefix = basePrefix;
 
     // If the client is not owned, then it should already be connected.
     this._connected = !this._owned;
@@ -107,7 +137,7 @@ export default class RedisClientState {
    *
    * @returns The redis client.
    */
-  getClient(): Redis {
+  getClient(): Redis | Cluster {
     return this._client;
   }
 

@@ -1,4 +1,4 @@
-import { Redis, RedisOptions } from 'ioredis';
+import { Cluster, Redis, RedisOptions } from 'ioredis';
 
 /**
  * The standard options supported for the LaunchDarkly Redis integration.
@@ -24,7 +24,20 @@ export default interface LDRedisOptions {
    * Set this property if you already have a Redis client instance that you wish to reuse. In this
    * case, `redisOpts` will be ignored.
    */
-  client?: Redis;
+  client?: Redis | Cluster;
+
+  /**
+   * Set this when the store is a Redis Cluster deployment, such as AWS MemoryDB or ElastiCache
+   * (cluster mode enabled). Setting it to `true` applies the `DEFAULT_CLUSTER_PREFIX` hash tag
+   * (see that export) so the integration's multi-key operations stay within a single hash slot --
+   * this always applies, whether or not `client` is set.
+   *
+   * If `client` is not set, this also builds a cluster client seeded from `redisOpts`'s
+   * `host`/`port`, since cluster mode can't otherwise be inferred from a single address the way
+   * it can from a list of addresses. If `client` is set, that client is used as-is and only the
+   * prefix tagging above applies -- build it as a cluster client yourself if needed.
+   */
+  forceClusterMode?: boolean;
 
   /**
    * The amount of time, in seconds, that recently read or updated items should remain in an

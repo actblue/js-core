@@ -54,6 +54,19 @@ const client = LaunchDarkly.init('YOUR SDK KEY', config);
 
 By default, the store will try to connect to a local Redis instance on port 6379. You may specify an alternate configuration as described in the API documentation for `RedisFeatureStoreFactory`.
 
+## Cluster mode
+
+Some managed Redis clusters, such as AWS MemoryDB or ElastiCache (cluster mode enabled), are reached through a single configuration endpoint that the client uses to discover the rest of the cluster. Since that's still only one address, this integration has no way to detect that it's talking to a cluster. Use `forceClusterMode` in that case:
+
+```typescript
+const storeFactory = RedisFeatureStore({
+  redisOpts: { host: 'my-configuration-endpoint', port: 6379 },
+  forceClusterMode: true,
+});
+```
+
+`forceClusterMode` also applies the `DEFAULT_CLUSTER_PREFIX` (`{ld}.`) hash tag to the configured `prefix`, unless the prefix already has one, so this integration's multi-key operations stay within a single Redis Cluster hash slot. If you supply your own `client` (already built as a cluster client), set `forceClusterMode` too -- it still controls the prefix tagging, independent of who built the client.
+
 ## Caching behavior
 
 To reduce traffic to Redis, there is an optional in-memory cache that retains the last known data for a configurable amount of time. This is on by default; to turn it off (and guarantee that the latest feature flag data will always be retrieved from Redis for every flag evaluation), configure the store as follows:

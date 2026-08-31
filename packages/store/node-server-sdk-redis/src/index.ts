@@ -5,3 +5,4 @@ export { default as RedisFeatureStore } from './RedisFeatureStoreFactory';
 export { default as RedisBigSegmentStore } from './RedisBigSegmentStoreFactory';
 
 export { default as LDRedisOptions } from './LDRedisOptions';
+export { DEFAULT_CLUSTER_PREFIX } from './RedisClientState';
