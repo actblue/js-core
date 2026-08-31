@@ -5,18 +5,11 @@ name: sdk/react-native/example
 # Additionally this does allow for scheduled builds of just the example, to handle changes in expo,
 # should they be desired.
 
+# Disabled on the ActBlue fork: uses launchdarkly/gh-actions release-secrets
+# pinned to a mutable tag to assume an AWS role into LaunchDarkly's own AWS
+# account, plus an Expo prebuild step. Trigger manually if ever needed.
 on:
-  push:
-    branches: [main, 'feat/**']
-    paths-ignore:
-      - '**.md' #Do not need to run CI for markdown changes.
-  pull_request:
-    branches: [main, 'feat/**']
-    paths:
-      - 'packages/shared/common/**'
-      - 'packages/shared/sdk-client/**'
-      - 'packages/sdk/react-native/**'
-      - '.github/**'
+  workflow_dispatch:
 jobs:
   detox-android:
     runs-on: ubuntu-22.04

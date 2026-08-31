@@ -1,14 +1,10 @@
 name: sdk/node-client
 
+# Disabled on the ActBlue fork: build-test-node-client calls
+# launchdarkly/gh-actions contract-tests, which downloads LD's
+# sdk-test-harness. Trigger manually if ever needed.
 on:
-  push:
-    branches: [main, 'feat/**']
-    paths-ignore:
-      - '**.md' #Do not need to run CI for markdown changes.
-  pull_request:
-    branches: [main, 'feat/**']
-    paths-ignore:
-      - '**.md'
+  workflow_dispatch:
 
 jobs:
   build-test-node-client:

@@ -17,10 +17,13 @@
 #   - release-please job: only runs on push events
 #   - release-* jobs: only run on push events when their package has a new release
 #   - manual-publish job: only runs on workflow_dispatch events
+# Disabled the automatic push-to-main trigger on the ActBlue fork: the release
+# job this feeds (full-release) runs `npm publish --provenance` against the
+# real registry.npmjs.org under the @launchdarkly scope and submits a Sigstore
+# attestation to the public Rekor transparency log. It would only succeed if
+# npm's OIDC trust ever matched this fork, but even a failed attempt reaches
+# an external registry with no gate. Left as workflow_dispatch-only.
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
     inputs:
       package_registry:
